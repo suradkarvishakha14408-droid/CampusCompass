@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from 'react'
 import '../styles/app-shell.css'
 
 const TEXT_SIZE_PREFERENCE_KEY = 'campuscompass.textSize'
+const HIGH_CONTRAST_PREFERENCE_KEY = 'campuscompass.highContrast'
 
 const isTextSizePreference = (value) =>
   value === 'small' || value === 'normal' || value === 'large'
@@ -20,12 +21,27 @@ function getStoredTextSize() {
   }
 }
 
+function getStoredHighContrast() {
+  if (typeof window === 'undefined') {
+    return false
+  }
+
+  try {
+    return window.localStorage.getItem(HIGH_CONTRAST_PREFERENCE_KEY) === 'true'
+  } catch (error) {
+    console.error('Unable to read the high-contrast preference from localStorage.', error)
+    return false
+  }
+}
+
 function AppShell() {
   const [textSize, setTextSize] = useState(getStoredTextSize)
+  const [highContrast, setHighContrast] = useState(getStoredHighContrast)
 
   useLayoutEffect(() => {
     document.documentElement.dataset.textSize = textSize
-  }, [textSize])
+    document.documentElement.dataset.highContrast = String(highContrast)
+  }, [textSize, highContrast])
 
   useEffect(() => {
     try {
@@ -34,6 +50,17 @@ function AppShell() {
       console.error('Unable to save the text-size preference to localStorage.', error)
     }
   }, [textSize])
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        HIGH_CONTRAST_PREFERENCE_KEY,
+        String(highContrast),
+      )
+    } catch (error) {
+      console.error('Unable to save the high-contrast preference to localStorage.', error)
+    }
+  }, [highContrast])
 
   return (
     <>
@@ -116,6 +143,22 @@ function AppShell() {
                   <span>Large</span>
                 </label>
               </div>
+            </fieldset>
+            <fieldset className="high-contrast-setting">
+              <legend>Color contrast</legend>
+              <label className="high-contrast-option" htmlFor="high-contrast-mode">
+                <input
+                  id="high-contrast-mode"
+                  type="checkbox"
+                  checked={highContrast}
+                  aria-describedby="high-contrast-description"
+                  onChange={(event) => setHighContrast(event.target.checked)}
+                />
+                <span>High Contrast Mode</span>
+              </label>
+              <p className="preference-help" id="high-contrast-description">
+                Use a high-contrast color theme throughout CampusCompass.
+              </p>
             </fieldset>
           </section>
         </main>

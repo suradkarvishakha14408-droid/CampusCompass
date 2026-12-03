@@ -6,8 +6,8 @@
   padding: 0.75rem 1rem;
   transform: translateY(calc(-100% - 1.5rem));
   border-radius: 0.5rem;
-  color: #fff;
-  background: #173c38;
+  color: var(--color-skip-link-text);
+  background: var(--color-skip-link-background);
   font-weight: 700;
   text-decoration: none;
 }
@@ -30,14 +30,14 @@
   align-items: center;
   justify-content: space-between;
   margin-inline: auto;
-  border-bottom: 1px solid #dce5e1;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
-  color: #173c38;
+  color: var(--color-heading);
   font-size: 1.05rem;
   font-weight: 750;
   letter-spacing: -0.02em;
@@ -50,8 +50,8 @@
   height: 2rem;
   place-items: center;
   border-radius: 0.65rem;
-  color: #fff;
-  background: #176a61;
+  color: var(--color-accent-contrast);
+  background: var(--color-accent);
   font-size: 1rem;
 }
 
@@ -59,15 +59,15 @@
   display: inline-block;
   padding: 0.55rem 0.8rem;
   border-radius: 0.5rem;
-  color: #31534f;
+  color: var(--color-link);
   font-size: 0.9rem;
   font-weight: 650;
   text-decoration: none;
 }
 
 .nav-link[aria-current="page"] {
-  color: #14584f;
-  background: #e4f0eb;
+  color: var(--color-link-current);
+  background: var(--color-link-current-background);
 }
 
 main {
@@ -83,15 +83,15 @@ main {
 .welcome {
   max-width: 660px;
   padding: clamp(1.75rem, 5vw, 3.5rem);
-  border: 1px solid #e0e9e5;
+  border: 1px solid var(--color-surface-border);
   border-radius: 1.25rem;
-  background: #fff;
-  box-shadow: 0 24px 70px rgb(23 60 56 / 8%);
+  background: var(--color-surface);
+  box-shadow: var(--surface-shadow);
 }
 
 .eyebrow {
   margin: 0 0 1rem;
-  color: #176a61;
+  color: var(--color-accent);
   font-size: 0.78rem;
   font-weight: 750;
   letter-spacing: 0.12em;
@@ -101,7 +101,7 @@ main {
 h1 {
   max-width: 11ch;
   margin: 0;
-  color: #173c38;
+  color: var(--color-heading);
   font-size: clamp(2.5rem, var(--welcome-heading-fluid-size), 4.5rem);
   font-weight: 700;
   letter-spacing: -0.065em;
@@ -110,7 +110,7 @@ h1 {
 
 .accessibility-settings h2 {
   margin: 0;
-  color: #173c38;
+  color: var(--color-heading);
   font-size: clamp(1.75rem, var(--accessibility-heading-fluid-size), 2.5rem);
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -118,7 +118,7 @@ h1 {
 }
 
 .accessibility-settings:focus-visible {
-  outline: 3px solid #d45d35;
+  outline: 3px solid var(--color-focus-indicator);
   outline-offset: 4px;
 }
 
@@ -128,9 +128,16 @@ h1 {
   border: 0;
 }
 
-.text-size-setting legend {
+.high-contrast-setting {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.text-size-setting legend,
+.high-contrast-setting legend {
   margin-bottom: 0.75rem;
-  color: #31534f;
+  color: var(--color-control-text);
   font-weight: 700;
 }
 
@@ -145,27 +152,52 @@ h1 {
   align-items: center;
   gap: 0.5rem;
   padding: 0.6rem 0.8rem;
-  border: 1px solid #dce5e1;
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
-  color: #31534f;
-  background: #fff;
+  color: var(--color-control-text);
+  background: var(--color-control-background);
   cursor: pointer;
 }
 
 .text-size-option input {
   margin: 0;
-  accent-color: #176a61;
+  accent-color: var(--color-accent);
 }
 
-.text-size-option:focus-within {
-  outline: 3px solid #d45d35;
+.text-size-option:focus-within,
+.high-contrast-option:focus-within {
+  outline: 3px solid var(--color-focus-indicator);
   outline-offset: 3px;
+}
+
+.high-contrast-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  color: var(--color-control-text);
+  background: var(--color-control-background);
+  cursor: pointer;
+}
+
+.high-contrast-option input {
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.preference-help {
+  margin: 0.75rem 0 0;
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+  line-height: 1.55;
 }
 
 .welcome-copy {
   max-width: 48ch;
   margin: 1.5rem 0 0;
-  color: #526761;
+  color: var(--color-text-muted);
   font-size: 1.08rem;
   line-height: 1.7;
 }
@@ -173,10 +205,10 @@ h1 {
 .status-message {
   margin: 2rem 0 0;
   padding: 1rem 1.1rem;
-  border-left: 3px solid #176a61;
+  border-left: 3px solid var(--color-accent);
   border-radius: 0 0.6rem 0.6rem 0;
-  color: #31534f;
-  background: #edf5f1;
+  color: var(--color-status-text);
+  background: var(--color-status-background);
   font-size: 0.92rem;
   line-height: 1.55;
 }
@@ -185,8 +217,8 @@ h1 {
   width: min(100% - 3rem, 1120px);
   margin-inline: auto;
   padding-block: 1.5rem;
-  border-top: 1px solid #dce5e1;
-  color: #65756f;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-subtle);
   font-size: 0.82rem;
 }
 

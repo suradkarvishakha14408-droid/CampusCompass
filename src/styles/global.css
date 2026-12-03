@@ -2,13 +2,39 @@
   --text-scale: 1;
   --welcome-heading-fluid-size: 7vw;
   --accessibility-heading-fluid-size: 4vw;
+  --color-page-background: #f5f8f7;
+  --color-surface: #fff;
+  --color-text: #172a3a;
+  --color-heading: #173c38;
+  --color-text-muted: #526761;
+  --color-text-subtle: #65756f;
+  --color-link: #31534f;
+  --color-link-current: #14584f;
+  --color-link-current-background: #e4f0eb;
+  --color-accent: #176a61;
+  --color-accent-contrast: #fff;
+  --color-border: #dce5e1;
+  --color-surface-border: #e0e9e5;
+  --color-status-background: #edf5f1;
+  --color-status-text: #31534f;
+  --color-focus-indicator: #d45d35;
+  --color-selection-text: #fff;
+  --color-selection-background: #176a61;
+  --color-button-background: #176a61;
+  --color-button-text: #fff;
+  --color-button-border: #176a61;
+  --color-control-background: #fff;
+  --color-control-text: #31534f;
+  --color-skip-link-background: #173c38;
+  --color-skip-link-text: #fff;
+  --surface-shadow: 0 24px 70px rgb(23 60 56 / 8%);
 
   font-family:
     Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
     sans-serif;
   font-size: calc(100% * var(--text-scale));
-  color: #172a3a;
-  background: #f5f8f7;
+  color: var(--color-text);
+  background: var(--color-page-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -30,6 +56,35 @@
   --accessibility-heading-fluid-size: 4.5vw;
 }
 
+:root[data-high-contrast="true"] {
+  --color-page-background: #000;
+  --color-surface: #000;
+  --color-text: #fff;
+  --color-heading: #fff;
+  --color-text-muted: #fff;
+  --color-text-subtle: #fff;
+  --color-link: #ff0;
+  --color-link-current: #000;
+  --color-link-current-background: #ff0;
+  --color-accent: #ff0;
+  --color-accent-contrast: #000;
+  --color-border: #fff;
+  --color-surface-border: #fff;
+  --color-status-background: #000;
+  --color-status-text: #fff;
+  --color-focus-indicator: #0ff;
+  --color-selection-text: #000;
+  --color-selection-background: #ff0;
+  --color-button-background: #ff0;
+  --color-button-text: #000;
+  --color-button-border: #ff0;
+  --color-control-background: #000;
+  --color-control-text: #fff;
+  --color-skip-link-background: #ff0;
+  --color-skip-link-text: #000;
+  --surface-shadow: none;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -41,13 +96,20 @@ body {
 }
 
 a {
-  color: inherit;
+  color: var(--color-link);
 }
 
 a:focus-visible,
-main:focus-visible {
-  outline: 3px solid #d45d35;
+main:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-focus-indicator);
   outline-offset: 4px;
+}
+
+button {
+  color: var(--color-button-text);
+  background-color: var(--color-button-background);
+  border: 1px solid var(--color-button-border);
 }
 
 #root {
@@ -55,6 +117,12 @@ main:focus-visible {
 }
 
 ::selection {
-  color: #fff;
-  background: #176a61;
+  color: var(--color-selection-text);
+  background: var(--color-selection-background);
+}
+
+:root[data-high-contrast="true"] a:not(.skip-link) {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.15em;
 }
