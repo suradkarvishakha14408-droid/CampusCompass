@@ -3,6 +3,8 @@ import '../styles/app-shell.css'
 
 const TEXT_SIZE_PREFERENCE_KEY = 'campuscompass.textSize'
 const HIGH_CONTRAST_PREFERENCE_KEY = 'campuscompass.highContrast'
+const REDUCED_MOTION_PREFERENCE_KEY = 'campuscompass.reducedMotion'
+const REDUCED_MOTION_MEDIA_QUERY = '(prefers-reduced-motion: reduce)'
 
 const isTextSizePreference = (value) =>
   value === 'small' || value === 'normal' || value === 'large'
@@ -34,14 +36,83 @@ function getStoredHighContrast() {
   }
 }
 
+function getStoredReducedMotion() {
+  if (typeof window === 'undefined') {
+    return null
+  }
+
+  try {
+    const storedPreference = window.localStorage.getItem(
+      REDUCED_MOTION_PREFERENCE_KEY,
+    )
+
+    if (storedPreference === 'true') {
+      return true
+    }
+
+    if (storedPreference === 'false') {
+      return false
+    }
+
+    return null
+  } catch (error) {
+    console.error('Unable to read the reduced-motion preference from localStorage.', error)
+    return null
+  }
+}
+
+function getSystemReducedMotion() {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+    return false
+  }
+
+  return window.matchMedia(REDUCED_MOTION_MEDIA_QUERY).matches
+}
+
 function AppShell() {
   const [textSize, setTextSize] = useState(getStoredTextSize)
   const [highContrast, setHighContrast] = useState(getStoredHighContrast)
+  const [reducedMotionPreference, setReducedMotionPreference] = useState(
+    getStoredReducedMotion,
+  )
+  const [systemReducedMotion, setSystemReducedMotion] = useState(
+    getSystemReducedMotion,
+  )
+  const reducedMotion = reducedMotionPreference ?? systemReducedMotion
 
   useLayoutEffect(() => {
     document.documentElement.dataset.textSize = textSize
     document.documentElement.dataset.highContrast = String(highContrast)
-  }, [textSize, highContrast])
+
+    if (reducedMotionPreference === null) {
+      delete document.documentElement.dataset.reducedMotion
+    } else {
+      document.documentElement.dataset.reducedMotion = String(
+        reducedMotionPreference,
+      )
+    }
+  }, [textSize, highContrast, reducedMotionPreference])
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return undefined
+    }
+
+    const motionQuery = window.matchMedia(REDUCED_MOTION_MEDIA_QUERY)
+    const updateSystemPreference = (event) =>
+      setSystemReducedMotion(event.matches)
+
+    setSystemReducedMotion(motionQuery.matches)
+
+    if (typeof motionQuery.addEventListener === 'function') {
+      motionQuery.addEventListener('change', updateSystemPreference)
+      return () =>
+        motionQuery.removeEventListener('change', updateSystemPreference)
+    }
+
+    motionQuery.addListener(updateSystemPreference)
+    return () => motionQuery.removeListener(updateSystemPreference)
+  }, [])
 
   useEffect(() => {
     try {
@@ -61,6 +132,20 @@ function AppShell() {
       console.error('Unable to save the high-contrast preference to localStorage.', error)
     }
   }, [highContrast])
+
+  const handleReducedMotionChange = (event) => {
+    const nextPreference = event.target.checked
+    setReducedMotionPreference(nextPreference)
+
+    try {
+      window.localStorage.setItem(
+        REDUCED_MOTION_PREFERENCE_KEY,
+        String(nextPreference),
+      )
+    } catch (error) {
+      console.error('Unable to save the reduced-motion preference to localStorage.', error)
+    }
+  }
 
   return (
     <>
@@ -158,6 +243,22 @@ function AppShell() {
               </label>
               <p className="preference-help" id="high-contrast-description">
                 Use a high-contrast color theme throughout CampusCompass.
+              </p>
+            </fieldset>
+            <fieldset className="reduced-motion-setting">
+              <legend>Motion</legend>
+              <label className="reduced-motion-option" htmlFor="reduced-motion">
+                <input
+                  id="reduced-motion"
+                  type="checkbox"
+                  checked={reducedMotion}
+                  aria-describedby="reduced-motion-description"
+                  onChange={handleReducedMotionChange}
+                />
+                <span>Reduced Motion</span>
+              </label>
+              <p className="preference-help" id="reduced-motion-description">
+                With no saved choice, this follows your operating system setting.
               </p>
             </fieldset>
           </section>

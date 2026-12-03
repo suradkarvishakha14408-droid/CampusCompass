@@ -134,8 +134,15 @@ h1 {
   border: 0;
 }
 
+.reduced-motion-setting {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
 .text-size-setting legend,
-.high-contrast-setting legend {
+.high-contrast-setting legend,
+.reduced-motion-setting legend {
   margin-bottom: 0.75rem;
   color: var(--color-control-text);
   font-weight: 700;
@@ -165,7 +172,8 @@ h1 {
 }
 
 .text-size-option:focus-within,
-.high-contrast-option:focus-within {
+.high-contrast-option:focus-within,
+.reduced-motion-option:focus-within {
   outline: 3px solid var(--color-focus-indicator);
   outline-offset: 3px;
 }
@@ -182,7 +190,24 @@ h1 {
   cursor: pointer;
 }
 
+.reduced-motion-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  color: var(--color-control-text);
+  background: var(--color-control-background);
+  cursor: pointer;
+}
+
 .high-contrast-option input {
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+.reduced-motion-option input {
   margin: 0;
   accent-color: var(--color-accent);
 }
